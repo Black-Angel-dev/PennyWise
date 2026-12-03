@@ -1,0 +1,35 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="coinBase" cx="38%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#f3e0ab"/>
+      <stop offset="35%" stop-color="#e6c98a"/>
+      <stop offset="65%" stop-color="#d4af6a"/>
+      <stop offset="100%" stop-color="#8a6a2e"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff3d6"/>
+      <stop offset="45%" stop-color="#d4af6a"/>
+      <stop offset="55%" stop-color="#0f6b4f"/>
+      <stop offset="100%" stop-color="#0b3d2c"/>
+    </linearGradient>
+    <linearGradient id="glassSweep" x1="10%" y1="0%" x2="55%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="36%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#06120d" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <circle cx="64" cy="64" r="60" fill="url(#rim)" filter="url(#softShadow)"/>
+  <circle cx="64" cy="64" r="51" fill="url(#coinBase)"/>
+  <circle cx="64" cy="64" r="51" fill="none" stroke="#0c2018" stroke-width="0.75" stroke-dasharray="1.4 3.4" opacity="0.35"/>
+
+  <path d="M46 88V38h20.5c11.2 0 19 7.1 19 17.2s-7.8 17.2-19 17.2H55v15.6z" fill="#0c2018"/>
+  <path d="M55 46.4h11.5c5.3 0 8.7 3.1 8.7 8.1s-3.4 8.1-8.7 8.1H55z" fill="#f3e0ab"/>
+
+  <ellipse cx="64" cy="64" rx="60" ry="60" fill="url(#glassSweep)"/>
+  <path d="M18 44c10-18 30-30 46-30-12 4-24 16-32 34-6 13-8 27-5 40-9-12-14-28-9-44z" fill="#ffffff" opacity="0.5"/>
+</svg>

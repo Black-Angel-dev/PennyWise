@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/*
+  PennyWise design tokens — v2
+  Palette: Emerald (trust/money) + Teal (primary accent) + Mint (highlight)
+  + Gold (currency accent) + touches of a deeper emerald for depth.
+  Flat surfaces now, not photo-behind-glass — see body background below.
+  This was the root cause of every contrast bug in this app: dark --ink
+  text sitting on a busy, unpredictably-dark blurred photo. A flat, tinted
+  gradient guarantees contrast everywhere, permanently, instead of patching
+  it panel by panel.
+*/
+
+:root {
+  /* Brand */
+  --pw-emerald-950: #06120d;
+  --pw-emerald-800: #0b3d2c;
+  --pw-emerald-600: #0f6b4f;
+  --pw-emerald-500: #159463;
+  --pw-teal-600: #0d7d80;
+  --pw-teal-500: #14a8ab;
+  --pw-teal-300: #7fdde0;
+  --pw-mint-300: #8fe9c4;
+  --pw-mint-200: #c3f5df;
+  --pw-gold-400: #d4af6a;
+  --pw-gold-300: #e6c98a;
+  --pw-coral-400: #f2836b; /* budget-over-limit / warning only, used sparingly */
+
+  /* Light mode surface — flat, no photo */
+  --bg: #f2faf8;
+  --bg-aurora-1: #d4f3ea;
+  --bg-aurora-2: #e2f6f0;
+  --ink: #0c2018;
+  --ink-soft: #3d5c4f;
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-bg-strong: rgba(255, 255, 255, 0.97);
+  --glass-border: rgba(15, 107, 79, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 6px 24px rgba(15, 60, 45, 0.08);
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-ledger: "Space Mono", ui-monospace, monospace;
+}
+
+.dark {
+  --bg: #071815;
+  --bg-aurora-1: #0b3d3a;
+  --bg-aurora-2: #0a2e28;
+  --ink: #eafbf3;
+  --ink-soft: #9fc9b6;
+  --glass-bg: rgba(15, 42, 38, 0.55);
+  --glass-bg-strong: rgba(11, 32, 29, 0.75);
+  --glass-border: rgba(143, 233, 196, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-emerald-950: var(--pw-emerald-950);
+  --color-emerald-800: var(--pw-emerald-800);
+  --color-emerald-600: var(--pw-emerald-600);
+  --color-emerald-500: var(--pw-emerald-500);
+  --color-teal-600: var(--pw-teal-600);
+  --color-teal-500: var(--pw-teal-500);
+  --color-teal-300: var(--pw-teal-300);
+  --color-mint-300: var(--pw-mint-300);
+  --color-mint-200: var(--pw-mint-200);
+  --color-gold-400: var(--pw-gold-400);
+  --color-gold-300: var(--pw-gold-300);
+  --color-coral-400: var(--pw-coral-400);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-ledger: var(--font-ledger);
+}
+
+@layer base {
+  * { border-color: var(--glass-border); }
+  html {
+    scroll-behavior: smooth;
+    /* Drops every Tailwind rem-based size a notch app-wide in one place —
+       the "make it small, not huge font size" ask — instead of hand-editing
+       every page's text-3xl/text-xl classes individually under a deadline. */
+    font-size: 15px;
+  }
+  body {
+    background:
+      radial-gradient(1000px 500px at 8% -10%, var(--bg-aurora-1), transparent 60%),
+      radial-gradient(900px 500px at 95% 0%, var(--bg-aurora-2), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    transition: background-color .4s ease, color .4s ease;
+    min-height: 100vh;
+  }
+  /* Forces every page h1 to a consistent, smaller size regardless of the
+     Tailwind text-3xl/text-4xl classes already on each page — !important is
+     the pragmatic way to get one-line, app-wide coverage without touching
+     every page file individually. */
+  h1 { font-size: 1.5rem !important; font-weight: 600 !important; letter-spacing: -0.01em; }
+  ::selection { background: var(--pw-mint-300); color: var(--pw-emerald-950); }
+  :focus-visible { outline: 2px solid var(--pw-teal-500); outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+    border-radius: var(--radius-lg);
+  }
+  .glass-strong {
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+    border-radius: var(--radius-md);
+  }
+  .ledger-num {
+    font-family: var(--font-ledger);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes drift-a { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(14px,-18px); } }
+@keyframes drift-b { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(-16px,14px); } }
+@keyframes drift-c { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(10px,16px); } }
+.animate-drift-a { animation: drift-a 9s ease-in-out infinite; }
+.animate-drift-b { animation: drift-b 11s ease-in-out infinite; }
+.animate-drift-c { animation: drift-c 13s ease-in-out infinite; }
+
+@keyframes coin-fall {
+  from { transform: translateY(-12vh) rotate(0deg); }
+  to { transform: translateY(112vh) rotate(calc(360deg * var(--spin-dir, 1))); }
+}
+.coin-rain-item {
+  animation-name: coin-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+select {
+  color: var(--ink);
+}
+select option {
+  color: #0c2018;
+  background: #ffffff;
+}
